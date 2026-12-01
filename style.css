@@ -147,6 +147,6 @@ dialog::backdrop { background: #14243d88; }
 
 @media (max-width: 760px) {
   .display-mode .leaderboard-layout { grid-template-columns: 1fr; }
-  .display-mode .display-qr img { width: 145px; }
+  .display-mode .display-qr img { width: 100px; }
   .display-mode .display-qr { padding-top: 4px; }
 }
