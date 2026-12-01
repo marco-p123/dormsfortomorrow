@@ -114,7 +114,7 @@ dialog::backdrop { background: #14243d88; }
 .display-qr { display: none; }
 .display-mode .leaderboard-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 17vw, 440px); gap: clamp(12px, 2vw, 40px); align-items: center; }
 .display-mode .display-qr { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; color: var(--ink); }
-.display-qr img { width: 100%; max-width: 100%; height: auto; background: white; border: 1px solid var(--line); }
+.display-qr img { width: 150px; max-width: 100%; height: auto; background: white; border: 1px solid var(--line); }
 .display-qr p { font-size: clamp(13px, 2vh, 42px); font-weight: 600; line-height: 1.25; }
 .display-mode .header-inner, .display-mode .container { max-width: 3400px; padding-left: clamp(20px, 5vw, 160px); padding-right: clamp(20px, 5vw, 160px); }
 .display-mode .header-inner { padding-top: clamp(10px, 1.5vh, 36px); padding-bottom: clamp(10px, 1.5vh, 36px); }
@@ -147,6 +147,6 @@ dialog::backdrop { background: #14243d88; }
 
 @media (max-width: 760px) {
   .display-mode .leaderboard-layout { grid-template-columns: 1fr; }
-  .display-mode .display-qr img { width: 100px; }
+  .display-mode .display-qr img { width: 145px; }
   .display-mode .display-qr { padding-top: 4px; }
 }
