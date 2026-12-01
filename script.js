@@ -158,25 +158,13 @@ renderAll();applyTipControls();startTips();
 
 // TV / lobby display: reuse the live leaderboard, with no interactive controls.
 let previousTab='leaderboard', previousTipPaused=false, enteredFullscreen=false;
-// Use the deployed page's address, or a non-URL preview when opened as a local file.
-function renderDisplayQR(pageLocation=location){
-  const hosted=pageLocation.protocol==='https:'||pageLocation.protocol==='http:';
-  const address=hosted?new URL(pageLocation.pathname,pageLocation.origin).href:'Dorms for Tomorrow - dashboard not published yet';
-  const code=new DashboardQRCode(-1,0); // auto size, medium error correction
-  code.addData(address);code.make();
-  const n=code.getModuleCount(), size=n+8;
-  let path='';
-  for(let row=0;row<n;row++)for(let col=0;col<n;col++)if(code.isDark(row,col))path+=`M${col+4} ${row+4}h1v1h-1z`;
-  const svg=$('qr-code');svg.setAttribute('viewBox',`0 0 ${size} ${size}`);
-  svg.innerHTML=`<rect width="${size}" height="${size}" fill="white"/><path d="${path}" fill="black"/>`;
-  svg.setAttribute('aria-label',hosted?'QR code for the interactive dashboard':'Placeholder QR code');
-}
+
 async function enterDisplay(){
   if(displayMode)return;
   previousTab=activeTab;previousTipPaused=tipPaused;
   displayMode=true;enteredFullscreen=false;
   document.body.classList.add('display-mode');
-  renderDisplayQR();$('display-qr').hidden=false;
+  $('display-qr').hidden=false;
   switchTab('leaderboard');renderCurrent();
   tipPaused=false;applyTipControls();startTips();
   window.scrollTo(0,0);
